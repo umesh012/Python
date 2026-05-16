@@ -1,0 +1,173 @@
+anshchauhan@192 Python %  cd /Users/anshchauhan/Desktop/Python && /Users/anshcha
+uhan/Desktop/Python/.venv/bin/python - <<'PY'
+import inspect
+from langgraph.prebuilt.chat_agent_executor import create_tool_calling_executor,
+ create_react_agent
+for fn in [create_tool_calling_executor, create_react_agent]:
+    print(fn.__name__)
+    print('sig:', inspect.signature(fn))
+    doc = fn.__doc__ or ''
+    print('doc lines:')
+    for line in doc.strip().split('\n')[:12]:
+        print('  ', line)
+    print('---')
+PY
+create_react_agent
+sig: (model: str | langchain_core.runnables.base.Runnable[langchain_core.prompt_
+values.PromptValue | str | collections.abc.Sequence[langchain_core.messages.base
+.BaseMessage | list[str] | tuple[str, str] | str | dict[str, Any]], langchain_co
+re.messages.base.BaseMessage | str] | collections.abc.Callable[[~StateSchema, la
+nggraph.runtime.Runtime[~ContextT]], langchain_core.language_models.chat_models.
+BaseChatModel] | collections.abc.Callable[[~StateSchema, langgraph.runtime.Runti
+me[~ContextT]], collections.abc.Awaitable[langchain_core.language_models.chat_mo
+dels.BaseChatModel]] | collections.abc.Callable[[~StateSchema, langgraph.runtime
+.Runtime[~ContextT]], langchain_core.runnables.base.Runnable[langchain_core.prom
+pt_values.PromptValue | str | collections.abc.Sequence[langchain_core.messages.b
+ase.BaseMessage | list[str] | tuple[str, str] | str | dict[str, Any]], langchain
+_core.messages.base.BaseMessage]] | collections.abc.Callable[[~StateSchema, lang
+graph.runtime.Runtime[~ContextT]], collections.abc.Awaitable[langchain_core.runn
+ables.base.Runnable[langchain_core.prompt_values.PromptValue | str | collections
+.abc.Sequence[langchain_core.messages.base.BaseMessage | list[str] | tuple[str, 
+str] | str | dict[str, Any]], langchain_core.messages.base.BaseMessage]]], tools
+: collections.abc.Sequence[langchain_core.tools.base.BaseTool | collections.abc.
+Callable | dict[str, Any]] | langgraph.prebuilt.tool_node.ToolNode, *, prompt: l
+angchain_core.messages.system.SystemMessage | str | collections.abc.Callable[[~S
+tateSchema], langchain_core.prompt_values.PromptValue | str | collections.abc.Se
+quence[langchain_core.messages.base.BaseMessage | list[str] | tuple[str, str] | 
+str | dict[str, Any]]] | langchain_core.runnables.base.Runnable[~StateSchema, la
+ngchain_core.prompt_values.PromptValue | str | collections.abc.Sequence[langchai
+n_core.messages.base.BaseMessage | list[str] | tuple[str, str] | str | dict[str,
+ Any]]] | None = None, response_format: dict | type[pydantic.main.BaseModel] | t
+uple[str, dict | type[pydantic.main.BaseModel]] | None = None, pre_model_hook: l
+angchain_core.runnables.base.Runnable[-Input, +Output] | collections.abc.Callabl
+e[[-Input], +Output] | collections.abc.Callable[[-Input], collections.abc.Awaita
+ble[+Output]] | collections.abc.Callable[[collections.abc.Iterator[-Input]], col
+lections.abc.Iterator[+Output]] | collections.abc.Callable[[collections.abc.Asyn
+cIterator[-Input]], collections.abc.AsyncIterator[+Output]] | langchain_core.run
+nables.base._RunnableCallableSync[-Input, +Output] | langchain_core.runnables.ba
+se._RunnableCallableAsync[-Input, +Output] | langchain_core.runnables.base._Runn
+ableCallableIterator[-Input, +Output] | langchain_core.runnables.base._RunnableC
+allableAsyncIterator[-Input, +Output] | collections.abc.Mapping[str, Any] | lang
+graph._internal._runnable._RunnableWithWriter[-Input, +Output] | langgraph._inte
+rnal._runnable._RunnableWithStore[-Input, +Output] | langgraph._internal._runnab
+le._RunnableWithWriterStore[-Input, +Output] | langgraph._internal._runnable._Ru
+nnableWithConfigWriter[-Input, +Output] | langgraph._internal._runnable._Runnabl
+eWithConfigStore[-Input, +Output] | langgraph._internal._runnable._RunnableWithC
+onfigWriterStore[-Input, +Output] | None = None, post_model_hook: langchain_core
+.runnables.base.Runnable[-Input, +Output] | collections.abc.Callable[[-Input], +
+Output] | collections.abc.Callable[[-Input], collections.abc.Awaitable[+Output]]
+ | collections.abc.Callable[[collections.abc.Iterator[-Input]], collections.abc.
+Iterator[+Output]] | collections.abc.Callable[[collections.abc.AsyncIterator[-In
+put]], collections.abc.AsyncIterator[+Output]] | langchain_core.runnables.base._
+RunnableCallableSync[-Input, +Output] | langchain_core.runnables.base._RunnableC
+allableAsync[-Input, +Output] | langchain_core.runnables.base._RunnableCallableI
+terator[-Input, +Output] | langchain_core.runnables.base._RunnableCallableAsyncI
+terator[-Input, +Output] | collections.abc.Mapping[str, Any] | langgraph._intern
+al._runnable._RunnableWithWriter[-Input, +Output] | langgraph._internal._runnabl
+e._RunnableWithStore[-Input, +Output] | langgraph._internal._runnable._RunnableW
+ithWriterStore[-Input, +Output] | langgraph._internal._runnable._RunnableWithCon
+figWriter[-Input, +Output] | langgraph._internal._runnable._RunnableWithConfigSt
+ore[-Input, +Output] | langgraph._internal._runnable._RunnableWithConfigWriterSt
+ore[-Input, +Output] | None = None, state_schema: type[~StateSchema] | None = No
+ne, context_schema: type[Any] | None = None, checkpointer: None | bool | langgra
+ph.checkpoint.base.BaseCheckpointSaver = None, store: langgraph.store.base.BaseS
+tore | None = None, interrupt_before: list[str] | None = None, interrupt_after: 
+list[str] | None = None, debug: bool = False, version: Literal['v1', 'v2'] = 'v2
+', name: str | None = None, **deprecated_kwargs: Any) -> langgraph.graph.state.C
+ompiledStateGraph
+doc lines:
+   Creates an agent graph that calls tools in a loop until a stopping condition 
+is met.
+   
+   !!! warning
+   
+       This function is deprecated in favor of
+       [`create_agent`][langchain.agents.create_agent] from the `langchain`
+       package, which provides an equivalent agent factory with a flexible
+       middleware system. For migration guidance, see
+       [Migrating from LangGraph v0](https://docs.langchain.com/oss/python/migra
+te/langgraph-v1).
+   
+   Args:
+       model: The language model for the agent. Supports static and dynamic
+---
+create_react_agent
+sig: (model: str | langchain_core.runnables.base.Runnable[langchain_core.prompt_
+values.PromptValue | str | collections.abc.Sequence[langchain_core.messages.base
+.BaseMessage | list[str] | tuple[str, str] | str | dict[str, Any]], langchain_co
+re.messages.base.BaseMessage | str] | collections.abc.Callable[[~StateSchema, la
+nggraph.runtime.Runtime[~ContextT]], langchain_core.language_models.chat_models.
+BaseChatModel] | collections.abc.Callable[[~StateSchema, langgraph.runtime.Runti
+me[~ContextT]], collections.abc.Awaitable[langchain_core.language_models.chat_mo
+dels.BaseChatModel]] | collections.abc.Callable[[~StateSchema, langgraph.runtime
+.Runtime[~ContextT]], langchain_core.runnables.base.Runnable[langchain_core.prom
+pt_values.PromptValue | str | collections.abc.Sequence[langchain_core.messages.b
+ase.BaseMessage | list[str] | tuple[str, str] | str | dict[str, Any]], langchain
+_core.messages.base.BaseMessage]] | collections.abc.Callable[[~StateSchema, lang
+graph.runtime.Runtime[~ContextT]], collections.abc.Awaitable[langchain_core.runn
+ables.base.Runnable[langchain_core.prompt_values.PromptValue | str | collections
+.abc.Sequence[langchain_core.messages.base.BaseMessage | list[str] | tuple[str, 
+str] | str | dict[str, Any]], langchain_core.messages.base.BaseMessage]]], tools
+: collections.abc.Sequence[langchain_core.tools.base.BaseTool | collections.abc.
+Callable | dict[str, Any]] | langgraph.prebuilt.tool_node.ToolNode, *, prompt: l
+angchain_core.messages.system.SystemMessage | str | collections.abc.Callable[[~S
+tateSchema], langchain_core.prompt_values.PromptValue | str | collections.abc.Se
+quence[langchain_core.messages.base.BaseMessage | list[str] | tuple[str, str] | 
+str | dict[str, Any]]] | langchain_core.runnables.base.Runnable[~StateSchema, la
+ngchain_core.prompt_values.PromptValue | str | collections.abc.Sequence[langchai
+n_core.messages.base.BaseMessage | list[str] | tuple[str, str] | str | dict[str,
+ Any]]] | None = None, response_format: dict | type[pydantic.main.BaseModel] | t
+uple[str, dict | type[pydantic.main.BaseModel]] | None = None, pre_model_hook: l
+angchain_core.runnables.base.Runnable[-Input, +Output] | collections.abc.Callabl
+e[[-Input], +Output] | collections.abc.Callable[[-Input], collections.abc.Awaita
+ble[+Output]] | collections.abc.Callable[[collections.abc.Iterator[-Input]], col
+lections.abc.Iterator[+Output]] | collections.abc.Callable[[collections.abc.Asyn
+cIterator[-Input]], collections.abc.AsyncIterator[+Output]] | langchain_core.run
+nables.base._RunnableCallableSync[-Input, +Output] | langchain_core.runnables.ba
+se._RunnableCallableAsync[-Input, +Output] | langchain_core.runnables.base._Runn
+ableCallableIterator[-Input, +Output] | langchain_core.runnables.base._RunnableC
+allableAsyncIterator[-Input, +Output] | collections.abc.Mapping[str, Any] | lang
+graph._internal._runnable._RunnableWithWriter[-Input, +Output] | langgraph._inte
+rnal._runnable._RunnableWithStore[-Input, +Output] | langgraph._internal._runnab
+le._RunnableWithWriterStore[-Input, +Output] | langgraph._internal._runnable._Ru
+nnableWithConfigWriter[-Input, +Output] | langgraph._internal._runnable._Runnabl
+eWithConfigStore[-Input, +Output] | langgraph._internal._runnable._RunnableWithC
+onfigWriterStore[-Input, +Output] | None = None, post_model_hook: langchain_core
+.runnables.base.Runnable[-Input, +Output] | collections.abc.Callable[[-Input], +
+Output] | collections.abc.Callable[[-Input], collections.abc.Awaitable[+Output]]
+ | collections.abc.Callable[[collections.abc.Iterator[-Input]], collections.abc.
+Iterator[+Output]] | collections.abc.Callable[[collections.abc.AsyncIterator[-In
+put]], collections.abc.AsyncIterator[+Output]] | langchain_core.runnables.base._
+RunnableCallableSync[-Input, +Output] | langchain_core.runnables.base._RunnableC
+allableAsync[-Input, +Output] | langchain_core.runnables.base._RunnableCallableI
+terator[-Input, +Output] | langchain_core.runnables.base._RunnableCallableAsyncI
+terator[-Input, +Output] | collections.abc.Mapping[str, Any] | langgraph._intern
+al._runnable._RunnableWithWriter[-Input, +Output] | langgraph._internal._runnabl
+e._RunnableWithStore[-Input, +Output] | langgraph._internal._runnable._RunnableW
+ithWriterStore[-Input, +Output] | langgraph._internal._runnable._RunnableWithCon
+figWriter[-Input, +Output] | langgraph._internal._runnable._RunnableWithConfigSt
+ore[-Input, +Output] | langgraph._internal._runnable._RunnableWithConfigWriterSt
+ore[-Input, +Output] | None = None, state_schema: type[~StateSchema] | None = No
+ne, context_schema: type[Any] | None = None, checkpointer: None | bool | langgra
+ph.checkpoint.base.BaseCheckpointSaver = None, store: langgraph.store.base.BaseS
+tore | None = None, interrupt_before: list[str] | None = None, interrupt_after: 
+list[str] | None = None, debug: bool = False, version: Literal['v1', 'v2'] = 'v2
+', name: str | None = None, **deprecated_kwargs: Any) -> langgraph.graph.state.C
+ompiledStateGraph
+doc lines:
+   Creates an agent graph that calls tools in a loop until a stopping condition 
+is met.
+   
+   !!! warning
+   
+       This function is deprecated in favor of
+       [`create_agent`][langchain.agents.create_agent] from the `langchain`
+       package, which provides an equivalent agent factory with a flexible
+       middleware system. For migration guidance, see
+       [Migrating from LangGraph v0](https://docs.langchain.com/oss/python/migra
+te/langgraph-v1).
+   
+   Args:
+       model: The language model for the agent. Supports static and dynamic
+---
+anshchauhan@192 Python % 
